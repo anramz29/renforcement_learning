@@ -1,0 +1,463 @@
+<style>
+  :root {
+    --bg: #edeef0;
+    --surface: #ffffff;
+    --ink: #15181c;
+    --muted: #565c64;
+    --line: #d4d7db;
+    --accent: #d9641f;
+    --accent-ink: #ffffff;
+    --fail: #30506b;
+    --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171a; --surface: #1d2024; --ink: #ecedef; --muted: #9aa0a8;
+      --line: #2b2f34; --accent: #e67a3d; --accent-ink: #15171a; --fail: #86aed0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15171a; --surface: #1d2024; --ink: #ecedef; --muted: #9aa0a8;
+    --line: #2b2f34; --accent: #e67a3d; --accent-ink: #15171a; --fail: #86aed0;
+  }
+  :root[data-theme="light"] {
+    --bg: #edeef0; --surface: #ffffff; --ink: #15181c; --muted: #565c64;
+    --line: #d4d7db; --accent: #d9641f; --accent-ink: #ffffff; --fail: #30506b;
+  }
+
+  * { box-sizing: border-box; }
+  body { background: var(--bg); }
+  .poster {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--bg);
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+
+  .header {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 2.2rem 3rem 1.8rem;
+    display: block;
+    overflow: hidden;
+  }
+  .header .eyebrow { color: var(--accent); }
+  .header h1 {
+    font-size: clamp(1.7rem, 2.6vw, 2.6rem);
+    line-height: 1.2;
+    margin-top: 0.3rem;
+    max-width: 50ch;
+  }
+  .header .meta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #c7c9cc;
+    line-height: 1.6;
+    margin-top: 1rem;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.3fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.6rem 3rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .thesis { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.45; text-wrap: balance; }
+  .hero .thesis strong { color: var(--accent); }
+  .stat { text-align: center; }
+  .stat .num { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-size: 3rem; line-height: 1; font-weight: 600; }
+  .stat .num.win { color: var(--accent); }
+  .stat .num.lose { color: var(--fail); }
+  .stat .label { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 0.2rem; }
+  .hero .arrow { font-family: var(--font-display); font-size: 1.8rem; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 0; }
+  .col { padding: 2rem; border-right: 1px solid var(--line); }
+  .col:last-child { border-right: none; }
+  .section + .section { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .col h2 { font-size: 1.1rem; margin-bottom: 0.9rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent); display: inline-block; }
+  .col h3 { font-family: var(--font-body); font-weight: 700; font-size: 0.95rem; margin: 1rem 0 0.4rem; }
+  .col p, .col li { font-size: 0.88rem; line-height: 1.55; color: var(--ink); }
+  .col ul { padding-left: 1.1rem; margin: 0.5rem 0; }
+  .col li { margin-bottom: 0.4rem; }
+  .muted { color: var(--muted); }
+
+  .eq {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.7rem 0.9rem;
+    margin: 0.7rem 0;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+
+  figure { margin: 0 0 1rem 0; }
+  figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+  figcaption { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-top: 0.4rem; line-height: 1.5; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 0.82rem; margin: 0.7rem 0; }
+  table caption { text-align: left; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th { font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; }
+  td.num { font-family: var(--font-mono); }
+  tr.highlight td { background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 600; }
+
+  .callout { background: var(--surface); border-left: 3px solid var(--accent); padding: 0.7rem 0.9rem; font-size: 0.85rem; line-height: 1.5; margin: 0.9rem 0; }
+  .callout.cool { border-left-color: var(--fail); }
+
+  .footer {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 1.6rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 2rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .footer h3 { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); margin-bottom: 0.5rem; }
+  .footer code { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink); }
+  .footer p { margin: 0 0 0.6rem; }
+
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: 1fr; }
+    .col { border-right: none; border-bottom: 1px solid var(--line); }
+    .hero { grid-template-columns: 1fr; text-align: center; }
+    .hero .arrow { display: none; }
+    .footer { grid-template-columns: 1fr; }
+  }
+
+  /* ---- print: true 36 x 48 inch poster ---- */
+  @media print {
+    @page { size: 36in 48in; margin: 0; }
+    html { font-size: 15.5pt; }
+    .header, .hero, .footer { break-inside: avoid; page-break-inside: avoid; }
+    html, body { width: 36in; }
+    .poster { max-width: none; width: 36in; }
+    .header { padding: 0.7in 1.1in 0.5in; }
+    .header h1 { font-size: 3.6rem; max-width: 40ch; }
+    .header .meta { font-size: 1rem; }
+    .header .eyebrow { font-size: 0.95rem; }
+    .hero { grid-template-columns: 1.3fr auto 1fr auto 1fr; padding: 0.4in 1.1in; }
+    .hero .arrow { display: block; }
+    .hero .thesis { font-size: 1.5rem; }
+    .stat .num { font-size: 3.2rem; }
+    .stat .label { font-size: 0.85rem; }
+    .grid { grid-template-columns: 1fr 1.25fr 1fr; }
+    .col { border-right: 1px solid var(--line); border-bottom: none; }
+    .footer { grid-template-columns: 1fr 1.2fr 1fr; }
+    .col { padding: 0.6in 0.75in; }
+    .col h2 { font-size: 1.5rem; }
+    .col h3 { font-size: 1.15rem; }
+    .col p, .col li { font-size: 1.02rem; line-height: 1.5; }
+    .eq { font-size: 0.95rem; }
+    figcaption { font-size: 0.82rem; }
+    table { font-size: 0.95rem; }
+    th { font-size: 0.78rem; }
+    .footer { padding: 0.4in 1.1in; font-size: 0.95rem; }
+    .footer h3 { font-size: 0.85rem; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+
+<div class="poster">
+
+  <header class="header">
+    <div>
+      <div class="eyebrow">CS 4180 / 5180 &middot; Final Project Poster</div>
+      <h1>Does entropy-driven exploration make Hindsight Experience Replay unnecessary for sparse-reward pushing?</h1>
+    </div>
+    <div class="meta">
+      Adrian Ramirez<br>
+      Soft Actor-Critic &times; Hindsight Experience Replay<br>
+      Gymnasium-Robotics FetchPush &middot; single CPU worker
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="thesis">
+      SAC's entropy bonus is <strong>not</strong> enough on its own. Without HER, pushing success
+      stalls near chance; with HER, it climbs to <strong>87%</strong>.
+    </div>
+    <div class="arrow">&rarr;</div>
+    <div class="stat"><div class="num lose">10%</div><div class="label">SAC alone, sparse reward</div></div>
+    <div class="arrow">vs.</div>
+    <div class="stat"><div class="num win">87%</div><div class="label">SAC + HER, same budget</div></div>
+  </section>
+
+  <div class="grid">
+
+    <!-- LEFT -->
+    <div class="col">
+      <div class="section">
+        <h2>Abstract</h2>
+        <p>
+          Hindsight Experience Replay (HER) was introduced with DDPG, an algorithm with no
+          built-in exploration bonus. Soft Actor-Critic (SAC) already explores via an entropy
+          term in its objective, raising the question of whether HER's goal-relabelling trick
+          is still needed once the base algorithm explores on its own. We implement
+          goal-conditioned SAC and episodic HER from scratch, verify it against a dense-reward
+          sanity check and against Stable-Baselines3, then compare SAC with and without HER on
+          FetchReach and FetchPush, plus ablations on the relabel ratio and relabelling
+          strategy. On sparse-reward Push, SAC alone and SAC with a dense reward both plateau
+          near chance (10%); SAC+HER reaches 87% within the same 1M-step budget. The answer is
+          no &mdash; SAC's exploration does not substitute for HER on this task.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Motivation</h2>
+        <p>
+          A robot arm must push a block to a randomly sampled target. Rewards are sparse and
+          binary: the agent only learns anything once it stumbles onto success, and random
+          exploration almost never does. Sparse rewards are nonetheless attractive in robotics
+          &mdash; success is usually easy to detect, while hand-shaped dense rewards invite
+          reward hacking and local optima. HER turns a failed episode into hindsight evidence
+          that <em>some</em> goal was reached, giving the learner signal even when the real goal
+          was missed. The original HER results used DDPG with many parallel workers; this
+          project asks whether that benefit survives with a more capable base algorithm (SAC)
+          and a single worker, which is the realistic budget for a student project or a
+          single physical robot.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Related work</h2>
+        <ul>
+          <li><strong>HER</strong> (Andrychowicz et al., 2017) &mdash; goal relabelling with
+          DDPG on Fetch tasks, many parallel workers.</li>
+          <li><strong>SAC</strong> (Haarnoja et al., 2018) &mdash; maximum-entropy actor-critic;
+          usually evaluated on dense-reward MuJoCo locomotion, not sparse goal-reaching.</li>
+          <li><strong>Plappert et al. (2018)</strong> &mdash; introduced the Fetch benchmark
+          suite used here as a multi-goal RL testbed.</li>
+          <li><strong>Stable-Baselines3</strong> (Raffin et al., 2021) &mdash; supports SAC+HER
+          out of the box; used here only as an implementation cross-check, not as the main
+          method.</li>
+        </ul>
+        <p class="muted">SAC+HER itself is not new &mdash; it ships in SB3. The contribution
+        here is isolating <em>whether HER still helps once SAC's own exploration is in play</em>,
+        with a controlled ablation on relabelling, under a single-worker compute budget.</p>
+      </div>
+
+      <div class="section">
+        <h2>Is SAC exploring at all?</h2>
+        <figure>
+          <img src="figures/push_alpha.png" alt="Entropy coefficient alpha over training for SAC, SAC+HER, and dense SAC on Push">
+          <figcaption>Auto-tuned entropy coefficient &alpha; (log scale). Plain SAC and dense-SAC
+          decay &alpha; monotonically. SAC+HER's &alpha; bottoms out around 250k steps, then
+          rises as success starts climbing.</figcaption>
+        </figure>
+        <p>
+          The rising &alpha; for SAC+HER mid-training is the clearest behavioral signature of
+          HER actually changing what the agent learns from: as relabelled transitions supply
+          real goal-reaching examples, the entropy target pushes the policy to keep exploring
+          around newly-discovered successes, instead of collapsing toward a narrow, low-entropy
+          policy the way SAC alone does when it never gets a win to explore around.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Trained policy, qualitative</h2>
+        <figure>
+          <img src="figures/push_sim.png" alt="MuJoCo viewer screenshot of the trained SAC+HER policy positioned over the block and the red target marker on FetchPush">
+          <figcaption>MuJoCo viewer, SAC+HER policy (87% success) mid-episode: gripper tip
+          aligned behind the block, driving it toward the red target marker.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="col">
+      <div class="section">
+        <h2>Method</h2>
+        <p><strong>Task.</strong> FetchPush: 25-D observation (gripper + object state), 3-D
+        goal (object position), 4-D continuous action. Binary sparse reward:</p>
+        <div class="eq">r(s, a, g) = 0 &nbsp;if &#x2016;&phi;(s&prime;) &minus; g&#x2016; &le; 0.05 m<br>r(s, a, g) = &minus;1 &nbsp;otherwise</div>
+
+        <p><strong>SAC.</strong> Off-policy actor-critic maximizing reward plus policy entropy,
+        so it keeps exploring instead of collapsing to one behavior early. Twin critics,
+        tanh-Gaussian actor, auto-tuned temperature &alpha; (target entropy = &minus;action&nbsp;dim),
+        Q-targets clipped to [&minus;1/(1&minus;&gamma;), 0] for sparse tasks.</p>
+
+        <p><strong>HER.</strong> At sample time, each transition's goal is replaced with an
+        achieved goal from later in the same episode ("future") or the episode's last step
+        ("final"), with probability k/(k+1); the reward is recomputed from scratch for the new
+        goal. Requires an off-policy learner, since relabelled data did not come from the
+        current policy pursuing that goal.</p>
+        <div class="eq">P(relabel) = k / (k+1), &nbsp;k = 4 &rarr; 80% of batch relabelled</div>
+
+        <p class="muted">&gamma;=0.98, &tau;=0.05, lr=1e-3, batch 256, 3&times;256-unit MLPs.
+        Own PyTorch implementation (goal = concat of normalized obs + normalized goal).</p>
+
+        <h3>Experimental setup</h3>
+        <ul>
+          <li>Schedule: 50 cycles &times; (2 episodes, 40 gradient steps) per epoch = 5,000
+          env steps/epoch; 200 epochs = 1M steps per Push run.</li>
+          <li>Metric: success rate over 10 deterministic eval episodes.</li>
+          <li>3 random seeds per configuration; mean &plusmn; std reported throughout.</li>
+          <li><strong>Correctness checks</strong>: (1) plain SAC on a dense-reward version of
+          Reach, to confirm the base algorithm learns at all; (2) Stable-Baselines3's SAC+HER
+          on the same task, as an independent implementation reference.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>Main result &mdash; FetchPush</h2>
+        <figure>
+          <img src="figures/push.png" alt="Success rate vs environment steps for SAC, SAC+HER, SAC with dense reward, and an SB3 reference implementation on FetchPush">
+          <figcaption>Success rate vs. environment steps, mean &plusmn; std over 3 seeds. SAC and
+          dense-reward SAC flatline near chance; SAC+HER breaks away after ~700k steps.</figcaption>
+        </figure>
+        <table>
+          <caption>Final success rate, 1M steps, 3 seeds</caption>
+          <thead><tr><th>Method</th><th>Success</th></tr></thead>
+          <tbody>
+            <tr><td>SAC (sparse)</td><td class="num">0.10 &plusmn; 0.00</td></tr>
+            <tr><td>SAC (dense reward)</td><td class="num">0.10 &plusmn; 0.00</td></tr>
+            <tr class="highlight"><td>SAC + HER (ours)</td><td class="num">0.87 &plusmn; 0.19</td></tr>
+            <tr><td>SB3 SAC+HER (100k steps, 1 seed)</td><td class="num">0.20</td></tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          Dense reward alone did not solve Push within budget either &mdash; evidence this is an
+          exploration bottleneck that a better reward signal doesn't fix on its own, not purely
+          a sparsity artifact.
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Critic value estimates</h2>
+        <figure>
+          <img src="figures/push_q.png" alt="Mean Q-value estimate over training for SAC, SAC+HER, and dense-reward SAC on FetchPush">
+          <figcaption>Mean Q-value the critic assigns to visited states, mean over 3 seeds.
+          Plain SAC's critic sits near the clipped pessimistic floor
+          (&minus;1/(1&minus;&gamma;) = &minus;50) for the entire run &mdash; it has
+          essentially never seen a success to learn a less bleak value from. SAC+HER's estimate
+          climbs toward 0 as real successes (via relabelling) enter its replay buffer.</figcaption>
+        </figure>
+        <p>
+          This is an independent confirmation of the success-rate result from the critic's own
+          internals, not just the eval metric: a critic that never predicts anything but near-worst-case
+          outcomes cannot be driving useful policy improvement, which is exactly the failure mode
+          plain SAC gets stuck in on sparse-reward Push.
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col">
+      <div class="section">
+        <h2>Ablation &mdash; relabel ratio k</h2>
+        <figure>
+          <img src="figures/ablation_k.png" alt="Success rate curves for relabel ratio k in 0, 2, 4, 6, 8 on FetchPush">
+          <figcaption>k=0/2 behave like plain SAC and never take off; k&ge;4 all eventually solve
+          Push, with k=6 learning fastest.</figcaption>
+        </figure>
+        <table>
+          <caption>Final success by k (3 seeds)</caption>
+          <thead><tr><th>k</th><th>Success</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td class="num">0.10</td></tr>
+            <tr><td>2</td><td class="num">0.27 &plusmn; 0.12</td></tr>
+            <tr class="highlight"><td>4 (main)</td><td class="num">0.87 &plusmn; 0.19</td></tr>
+            <tr><td>6</td><td class="num">1.00 &plusmn; 0.00</td></tr>
+            <tr><td>8</td><td class="num">0.97 &plusmn; 0.05</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h2>Ablation &mdash; relabel strategy</h2>
+        <figure>
+          <img src="figures/ablation_strategy.png" alt="Success rate curves comparing future vs final goal relabelling strategy">
+          <figcaption>"final" relabelling reached 1.00 vs. "future"'s 0.87&plusmn;0.19 here.</figcaption>
+        </figure>
+        <div class="callout cool">
+          This nominally reverses the original HER paper's finding that "future" works best
+          &mdash; but with 3 seeds and that much spread on the future run, it reads as noisy
+          rather than a confirmed effect.
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>FetchReach (sanity task)</h2>
+        <figure>
+          <img src="figures/reach.png" alt="Success rate vs environment steps for SAC and SAC+HER on the easier FetchReach task">
+          <figcaption>No object, just moving the gripper to a point. Both eventually reach 100%,
+          but SAC+HER is there from the first eval (5k steps) &mdash; HER helps even when not
+          strictly required for final performance.</figcaption>
+        </figure>
+      </div>
+
+      <div class="section">
+        <h2>Limitations</h2>
+        <ul>
+          <li>3 seeds per configuration; push_sac_her's 0.87&plusmn;0.19 has one lower-performing
+          seed that widens the error bar.</li>
+          <li>SB3 reference capped at 100k steps (10% of the main budget) to fit the project
+          timeline &mdash; it is directional, not a converged-endpoint comparison.</li>
+          <li>Single worker throughout, versus the original HER paper's many parallel actors.</li>
+          <li>FetchPickAndPlace, mentioned as a stretch goal in the proposal, was left out.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div>
+      <h3>Conclusion</h3>
+      <p>
+        SAC's entropy bonus is real but not sufficient for sparse-reward FetchPush: both plain
+        SAC and dense-reward SAC plateau near chance, while SAC+HER reaches 87% in the same
+        budget. HER remains necessary even paired with an algorithm that already explores, and
+        the benefit has a threshold in relabel ratio (k&ge;4) rather than appearing gradually.
+        The two methods converge on the easier FetchReach task, so HER's value there is speed,
+        not final capability.
+      </p>
+    </div>
+    <div>
+      <h3>Setup, compute &amp; code</h3>
+      <p>
+        Own PyTorch implementation (goal-conditioned SAC + episodic HER replay buffer),
+        cross-checked against Stable-Baselines3's SAC+HER on the same task. 33 runs total
+        (main + both ablations), single-threaded per run, parallelized across 8 CPU cores
+        &mdash; no GPU benefit at this network size. ~50 min per 1M-step Push run.
+      </p>
+      <p>
+        <code>src/sac_her/</code> &mdash; config, envs, normalizer, HER replay buffer, SAC
+        agent, train loop. <code>pytest</code>: 8 tests (HER relabelling ratio/strategy/reward
+        recomputation + end-to-end smoke).
+      </p>
+    </div>
+    <div>
+      <h3>References</h3>
+      <p>
+        Andrychowicz et al., <em>Hindsight Experience Replay</em>, NeurIPS 2017.<br>
+        Haarnoja et al., <em>Soft Actor-Critic</em>, ICML 2018.<br>
+        Lillicrap et al., <em>Continuous control with deep RL</em>, ICLR 2016.<br>
+        Plappert et al., <em>Multi-Goal RL: the Fetch environments</em>, 2018.<br>
+        Raffin et al., <em>Stable-Baselines3</em>, JMLR 2021.<br>
+        Todorov et al., <em>MuJoCo</em>, IROS 2012.
+      </p>
+    </div>
+  </footer>
+
+</div>

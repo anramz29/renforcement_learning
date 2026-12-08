@@ -1,0 +1,11 @@
+exp_name: push_her_k8
+env_id: FetchPush-v4
+reward_mode: sparse
+use_her: true
+her_k: 8
+her_strategy: future
+n_epochs: 200
+n_cycles: 50
+n_episodes_per_cycle: 2
+n_updates_per_cycle: 40
+n_eval_episodes: 10

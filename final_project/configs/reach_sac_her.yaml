@@ -1,0 +1,11 @@
+exp_name: reach_sac_her
+env_id: FetchReach-v4
+reward_mode: sparse
+use_her: true
+her_k: 4
+her_strategy: future
+n_epochs: 30
+n_cycles: 50
+n_episodes_per_cycle: 2
+n_updates_per_cycle: 40
+n_eval_episodes: 10
