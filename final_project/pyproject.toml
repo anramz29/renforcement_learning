@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sac_her"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "gymnasium[mujoco]",
+    "gymnasium-robotics",
+    "mujoco<3.4",
+    "torch",
+    "numpy",
+    "pyyaml",
+    "matplotlib",
+    "stable-baselines3",
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

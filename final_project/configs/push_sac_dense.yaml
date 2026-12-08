@@ -1,0 +1,10 @@
+exp_name: push_sac_dense
+env_id: FetchPush-v4
+reward_mode: dense
+use_her: false
+her_k: 0
+n_epochs: 200
+n_cycles: 50
+n_episodes_per_cycle: 2
+n_updates_per_cycle: 40
+n_eval_episodes: 10
