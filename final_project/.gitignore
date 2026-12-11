@@ -5,3 +5,14 @@ __pycache__/
 runs/
 *.egg-info/
 .DS_Store
+
+# personal / scratch files — keep out of the repo
+/*.pdf
+!/Project_Proposal.pdf
+PLAN.md
+paper/outline.md
+paper/paper_context.md
+paper/Screenshot*
+*.zip
+*.dmg
+*.iso
